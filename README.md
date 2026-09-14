@@ -108,11 +108,30 @@ curl -s $API/dead-letters        # empty
 - [`web/README.md`](web/README.md) — frontend commands and structure
 - [`docs/frontend/optimistic-updates.md`](docs/frontend/optimistic-updates.md) — snapshot handling and the rollback decision table
 
+## Auth rollout (phase 1)
+
+JWT auth for operator routes is now implemented behind a feature flag.
+
+- `inventory.security.enabled=false` keeps current behavior unchanged.
+- `inventory.security.enabled=true` protects:
+  - `POST /api/v1/stock` and `POST /api/v1/stock/*`
+  - `/api/v1/dead-letters/*`
+  - `POST /api/v1/reservations/{id}/confirm`
+  - `DELETE /api/v1/reservations/{id}`
+- role claim path is configurable with `inventory.security.roles-claim`
+  (default: `roles`).
+
+When enabled, configure Spring Resource Server JWT settings under:
+
+- `spring.security.oauth2.resourceserver.jwt.issuer-uri`, or
+- `spring.security.oauth2.resourceserver.jwt.jwk-set-uri`
+
 ## Scope
 
 Single-warehouse; single Kafka broker locally (production notes call for 3+,
 `min.insync.replicas=2`, `acks=all`); the warehouse feed is driven by a
-`kafka-console-producer` one-liner rather than a real WMS; auth is out of scope.
+`kafka-console-producer` one-liner rather than a real WMS; customer-facing auth
+is still out of scope.
 
 ## License
 

@@ -63,6 +63,9 @@ inventory:
   reservation:
     ttl: PT15M
     optimistic-lock-max-retries: 3
+  security:
+    enabled: false
+    roles-claim: roles
   outbox:
     poll-interval-ms: 1000
     batch-size: 100

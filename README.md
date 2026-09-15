@@ -136,3 +136,21 @@ is still out of scope.
 ## License
 
 MIT — see [LICENSE](LICENSE).
+
+## Development improvements (shortlist)
+
+Primary language: English. Spanish version below is for external consultation only.
+
+- Wire `issuer-uri` or `jwk-set-uri` for JWT validation in secured environments.
+- Add a reservation-expiry worker that releases stale `PENDING` holds.
+- Mark dead letters as redriven only after Kafka publish acknowledgement.
+- Add outbox claim/locking for safe multi-instance relay execution.
+- Enable branch protection and security checks in CI.
+
+### Consulta externa (ES)
+
+- Configurar `issuer-uri` o `jwk-set-uri` para validar JWT en entornos seguros.
+- Agregar un worker de expiracion de reservas que libere holds `PENDING` vencidos.
+- Marcar dead letters como redriven solo despues del acuse de publish en Kafka.
+- Agregar claim/locking del outbox para ejecucion segura en multiples instancias.
+- Habilitar branch protection y checks de seguridad en CI.

@@ -51,6 +51,14 @@ curl -s -XPOST $API/reservations -H 'Content-Type: application/json' \
 The second request should stop with the expected insufficient-stock outcome,
 while the first one maintains the invariant without overselling.
 
+## Visual quick look
+
+The fastest way to evaluate the project is to look at the console and then run
+the quick demo flow.
+
+![Stock Reservation Console (demo mode)](docs/assets/console-demo.png)
+![Stock Reservation Console unknown SKU recovery state](docs/assets/console-unknown-sku.png)
+
 | Layer | Stack |
 |-------|-------|
 | Backend | Java 21 · Spring Boot 3 · Spring Kafka · PostgreSQL · Flyway |
@@ -106,6 +114,20 @@ cd backend && ./gradlew bootRun          # http://localhost:8080
 # 3. Frontend
 cd web && npm install && npm run dev      # http://localhost:5173
 ```
+
+## Fast UI demo (no backend required)
+
+If you only want to inspect product behavior quickly, run the frontend with a
+stateful browser mock layer. This avoids the full Kafka/Postgres setup while
+keeping reserve/release interactions realistic.
+
+```bash
+cd web
+npm install
+npm run dev:demo -- --host 127.0.0.1 --port 5174
+```
+
+Open http://127.0.0.1:5174 and use SKU `DEMO-1`.
 
 Or run the whole thing, backend included, in containers:
 

@@ -28,6 +28,12 @@ export function ReservationConsole() {
       <header>
         <h1>Stock Reservation Console</h1>
         <p className="subtitle">Optimistic reserve, with snapshot rollback on failure.</p>
+        <div className="badges">
+          <span className="badge">event-driven</span>
+          <span className="badge">optimistic concurrency</span>
+          <span className="badge">Kafka</span>
+          <span className="badge">PostgreSQL</span>
+        </div>
       </header>
 
       <section className="panel">

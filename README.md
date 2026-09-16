@@ -8,6 +8,49 @@ An event-driven inventory reservation system built around one invariant:
 It holds that invariant under thousands of concurrent reservation requests and
 through database failures, broker retries, and dropped network calls.
 
+## Why this project matters
+
+This is not a toy inventory app. It models the kind of concurrency and failure
+handling that shows up in real operational systems: stock availability, hold
+creation, retries, idempotency, and reconciliation when the outside world is
+not perfectly reliable.
+
+The project is useful for three reasons:
+
+- It demonstrates how a reservation system protects the invariant that stock can
+  never be oversold under concurrency.
+- It shows how event-driven integration behaves under partial failure, retries,
+  and dead-letter handling.
+- It gives a concrete example of operational thinking: the system has to stay
+  correct even when the database or broker is under pressure.
+
+## Quick proof of behavior
+
+A recruiter or technical reviewer should be able to understand the project in a
+minute without cloning the whole stack. The core flows are:
+
+1. Open a SKU with initial stock.
+2. Create a reservation against that SKU.
+3. Reject over-reservation with an explicit stock rule error.
+4. Reconcile warehouse movement events through Kafka.
+5. Observe the system state through the console and metrics.
+
+```bash
+API=http://localhost:8080/api/v1
+
+curl -s -XPOST $API/stock -H 'Content-Type: application/json' \
+  -d '{"sku":"DEMO-1","onHand":8}'
+
+curl -s -XPOST $API/reservations -H 'Content-Type: application/json' \
+  -d '{"sku":"DEMO-1","quantity":3,"idempotencyKey":"demo-key-1"}'
+
+curl -s -XPOST $API/reservations -H 'Content-Type: application/json' \
+  -d '{"sku":"DEMO-1","quantity":99,"idempotencyKey":"demo-key-2"}'
+```
+
+The second request should stop with the expected insufficient-stock outcome,
+while the first one maintains the invariant without overselling.
+
 | Layer | Stack |
 |-------|-------|
 | Backend | Java 21 · Spring Boot 3 · Spring Kafka · PostgreSQL · Flyway |
